@@ -5,34 +5,37 @@
 % game: the transition matrix M, the empirical investment probabilities,
 % the continuation value, and theta = (gamma1, gamma2, sigma), with
 % bootstrapped standard errors.
-% Outputs: TODO
-% Requires: TODO
+% Outputs: res3a, ...
+% Requires: build_panel.m, trans_matrix.m
 % Line numbers cited in the write-up for Problem 3 refer to the line
 % numbers of this file.
 
 %% Setup
-% clear console
 clearvars;
 close all;
 clc;
 
 % load data and rebuild the panel
 raw = readmatrix('AEM7500_PS3_data_fall2026.xlsx');
-% TODO: call build_panel.m
-
+% call build_panel.m
+panel = build_panel(raw);
 
 %% Problem 3a: estimate the transition matrix M
-
 % M_rc = Pr( Omega_k,t+1 = c | Omega_k,t = r, I_ikt = 0 )
-% TODO: call trans_matrix.m
-% TODO: report M in a table
+% call trans_matrix.m
+M = trans_matrix (panel);
+
+% report M in table
+labs = {'a0_s0','a0_s1','a1_s0','a1_s1'};
+res3a = array2table(M, 'VariableNames', labs, 'RowNames', labs);
 
 
 %% Problem 3b: empirical investment probabilities
+% call g_nonparam.m
+[gbar, n] = g_nonparam(panel);
 
-% TODO: call g_nonparam.m
-% TODO: report the empirical investment probabilities in a table
-
+% report gbar in table
+res3b = array2table(gbar, 'VariableNames', {'gbar'}, 'RowNames', labs);
 
 %% Problem 3c: estimate V^c, g, and theta
 

@@ -4,7 +4,7 @@
 % Construction of the panel data set for the dynamic pollution abatement
 % game: the installation decision I_ikt, the number of cities already
 % installed a_kt, and the state variables Omega_kt.
-% Outputs: TODO
+% Outputs: tables for Q2a, 2b
 % Requires: AEM7500_PS3_data_fall2026.xlsx, build_panel.m
 % Line numbers cited in the write-up for Problem 2 refer to the line
 % numbers of this file.

@@ -42,5 +42,6 @@ panel.IB   = IB;
 panel.a    = a;
 panel.s    = S;
 panel.keep = keep;
+panel.nt = 16;
 
 end

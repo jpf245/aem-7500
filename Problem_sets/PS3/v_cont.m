@@ -11,6 +11,31 @@ function Vc = v_cont(varargin)
 %
 % Called by: gmm_obj.m, PS3_Q3.m
 
+% a and s at each state
+av = [0;0;1;1];
+sv = [0;1;0;1];
+
+% payoff pi0
+pi0 = theta(1)av + theta(2)sv;
+
+% initialize for iteration
+Vc = zeros(4, 1);
+
+% while loop
+
+sigma = theta(3);
+g = min(1, exp(-beta*Vc - pi0)/sigma)); % predict g
+
+% update Vc
+Vc_new = M(beta*Vc) + sigma*g);
+
+% difference
+diff = max(abs(Vc_new - Vc));
+Vc = Vc_new;
+
+
+
+
 % TODO
 Vc = [];
 
