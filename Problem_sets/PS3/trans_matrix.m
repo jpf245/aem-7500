@@ -3,7 +3,7 @@ function M = trans_matrix(panel)
 %
 % Estimates M_rc = Pr( Omega_k,t+1 = c | Omega_k,t = r, I_ikt = 0 ) by
 % empirical frequency over the observed state transitions, conditioning
-% on no installation taking place.
+% on city i itself not installing.
 %
 % Inputs:  panel from build_panel.m
 % Outputs: transition matrix M

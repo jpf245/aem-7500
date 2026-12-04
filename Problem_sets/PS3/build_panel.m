@@ -8,8 +8,8 @@ function panel = build_panel(raw)
 % once both cities have installed.
 %
 % Inputs:  raw = matrix from data file
-% Outputs: panel structure with IA, IB, a, s, keep, A before t, B before t
-%   and IA, IB are -99 where no decision relevant
+% Outputs: panel structure with IA, IB (-99 where no decision is
+%   relevant), a, s, keep, and the panel dimensions nt and nk
 % Called by: PS3_Q2.m, PS3_Q3.m
 
 nk = 21;   % neighborhoods
@@ -42,6 +42,7 @@ panel.IB   = IB;
 panel.a    = a;
 panel.s    = S;
 panel.keep = keep;
-panel.nt = 16;
+panel.nt   = nt;
+panel.nk   = nk;
 
 end
